@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compartir HTML con Expiración</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        select {
+            cursor: pointer;
+        }
+        
+        .time-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .time-btn {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+        
+        .time-btn:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+        
+        .time-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f7ff;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .link-box {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .link-text {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            word-break: break-all;
+            flex: 1;
+            color: #666;
+        }
+        
+        .btn-copy {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        
+        .btn-copy:hover {
+            background: #5568d3;
+        }
+        
+        .success-msg {
+            color: #4caf50;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1976d2;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Compartir HTML</h1>
+        <p class="subtitle">Con expiración automática y sin descarga</p>
+        
+        <div class="info-box">
+            ℹ️ Los enlaces expiran automáticamente. El archivo solo se puede visualizar, no descargar.
+        </div>
+        
+        <div class="form-group">
+            <label>Nombre del archivo (ej: "Reporte Q1")</label>
+            <input type="text" id="fileName" placeholder="Mi reporte">
+        </div>
+        
+        <div class="form-group">
+            <label>Contenido HTML</label>
+            <textarea id="htmlContent" placeholder="<h1>Mi contenido</h1><p>Aquí va el HTML...</p>"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>¿Cuándo debe expirar?</label>
+            <div class="time-options">
+                <button class="time-btn" data-time="3600">1 hora</button>
+                <button class="time-btn" data-time="7200">2 horas</button>
+                <button class="time-btn" data-time="86400">1 día</button>
+                <button class="time-btn" data-time="604800">1 semana</button>
+            </div>
+            <input type="hidden" id="expirationTime" value="3600">
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-secondary" onclick="limpiar()">Limpiar</button>
+            <button class="btn-primary" onclick="crearEnlace()">Generar enlace</button>
+        </div>
+        
+        <div class="result" id="result">
+            <h3>✅ Enlace creado</h3>
+            <p style="color: #666; font-size: 13px; margin-bottom: 10px;">Comparte este enlace (expira en <span id="expireInfo"></span>):</p>
+            <div class="link-box">
+                <span class="link-text" id="shareLink"></span>
+                <button class="btn-copy" onclick="copiarEnlace()">Copiar</button>
+            </div>
+            <p class="success-msg">✓ Copiado al portapapeles</p>
+        </div>
+    </div>
+    
+    <script>
+        let selectedTime = 3600;
+        let currentLink = '';
+        
+        // Botones de tiempo
+        document.querySelectorAll('.time-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedTime = parseInt(this.dataset.time);
+                document.getElementById('expirationTime').value = selectedTime;
+            });
+        });
+        
+        // Activar primer botón por defecto
+        document.querySelector('.time-btn').classList.add('active');
+        
+        function crearEnlace() {
+            const fileName = document.getElementById('fileName').value || 'sin-nombre';
+            const htmlContent = document.getElementById('htmlContent').value;
+            
+            if (!htmlContent.trim()) {
+                alert('Por favor ingresa contenido HTML');
+                return;
+            }
+            
+            // Generar token único
+            const token = Math.random().toString(36).substring(2, 15) + 
+                         Math.random().toString(36).substring(2, 15);
+            
+            // Guardar datos (en producción, esto iría a una API)
+            const shareData = {
+                token,
+                fileName,
+                content: htmlContent,
+                createdAt: new Date().toISOString(),
+                expiresIn: selectedTime
+            };
+            
+            // Guardar en localStorage (simulación - en Vercel usarías una BD)
+            let shares = JSON.parse(localStorage.getItem('htmlShares') || '[]');
+            shares.push(shareData);
+            localStorage.setItem('htmlShares', JSON.stringify(shares));
+            
+            // Generar link
+            const baseUrl = window.location.origin;
+            currentLink = `${baseUrl}/view/${token}`;
+            
+            // Mostrar resultado
+            document.getElementById('shareLink').textContent = currentLink;
+            document.getElementById('expireInfo').textContent = formatTime(selectedTime);
+            document.getElementById('result').classList.add('show');
+            document.querySelector('.success-msg').style.display = 'none';
+        }
+        
+        function copiarEnlace() {
+            navigator.clipboard.writeText(currentLink).then(() => {
+                document.querySelector('.success-msg').style.display = 'block';
+                setTimeout(() => {
+                    document.querySelector('.success-msg').style.display = 'none';
+                }, 2000);
+            });
+        }
+        
+        function limpiar() {
+            document.getElementById('fileName').value = '';
+            document.getElementById('htmlContent').value = '';
+            document.getElementById('result').classList.remove('show');
+            document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.time-btn').classList.add('active');
+        }
+        
+        function formatTime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const days = Math.floor(seconds / 86400);
+            const weeks = Math.floor(seconds / 604800);
+            
+            if (weeks > 0) return `${weeks} semana${weeks > 1 ? 's' : ''}`;
+            if (days > 0) return `${days} día${days > 1 ? 's' : ''}`;
+            if (hours > 0) return `${hours} hora${hours > 1 ? 's' : ''}`;
+            return 'poco tiempo';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "vercel-html-share",
+  "version": "1.0.0",
+  "description": "Compartir archivos HTML con expiración automática",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "share",
+    "html",
+    "temporary",
+    "expiration"
+  ],
+  "author": "",
+  "license": "MIT"
+}
